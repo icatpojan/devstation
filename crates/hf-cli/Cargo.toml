@@ -1,0 +1,14 @@
+[package]
+name = "hf-cli"
+description = "HerdForMe command line: version-aware shims and site management"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "hf"
+path = "src/main.rs"
+
+[dependencies]
+hf-core = { path = "../hf-core" }
+anyhow = "1"

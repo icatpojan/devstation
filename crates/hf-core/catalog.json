@@ -1,0 +1,89 @@
+{
+  "_comment": "Download catalog. Copy to ~/.herdforme/catalog.json to override URLs or add versions.",
+  "services": [
+    {
+      "id": "nginx",
+      "name": "Nginx",
+      "category": "webserver",
+      "binary": "nginx.exe",
+      "clients": [],
+      "default_port": 80,
+      "versions": [
+        { "version": "1.26.2", "url": "https://nginx.org/download/nginx-1.26.2.zip" },
+        { "version": "1.27.3", "url": "https://nginx.org/download/nginx-1.27.3.zip" }
+      ]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "database",
+      "binary": "mysqld.exe",
+      "clients": ["mysql.exe", "mysqldump.exe", "mysqladmin.exe"],
+      "default_port": 3306,
+      "versions": [
+        { "version": "8.4.3", "url": "https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.3-winx64.zip" },
+        { "version": "8.0.40", "url": "https://cdn.mysql.com/archives/mysql-8.0/mysql-8.0.40-winx64.zip" }
+      ]
+    },
+    {
+      "id": "mariadb",
+      "name": "MariaDB",
+      "category": "database",
+      "binary": "mariadbd.exe",
+      "clients": ["mariadb.exe", "mariadb-dump.exe", "mariadb-admin.exe"],
+      "default_port": 3307,
+      "versions": [
+        { "version": "11.4.4", "url": "https://archive.mariadb.org/mariadb-11.4.4/winx64-packages/mariadb-11.4.4-winx64.zip" },
+        { "version": "10.11.10", "url": "https://archive.mariadb.org/mariadb-10.11.10/winx64-packages/mariadb-10.11.10-winx64.zip" }
+      ]
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "category": "database",
+      "binary": "postgres.exe",
+      "clients": ["psql.exe", "pg_dump.exe", "pg_restore.exe"],
+      "default_port": 5432,
+      "versions": [
+        { "version": "17.2", "url": "https://get.enterprisedb.com/postgresql/postgresql-17.2-1-windows-x64-binaries.zip" },
+        { "version": "16.6", "url": "https://get.enterprisedb.com/postgresql/postgresql-16.6-1-windows-x64-binaries.zip" }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "database",
+      "binary": "mongod.exe",
+      "clients": [],
+      "default_port": 27017,
+      "versions": [
+        { "version": "8.0.4", "url": "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.4.zip" },
+        { "version": "7.0.16", "url": "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.16.zip" }
+      ]
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "cache",
+      "binary": "redis-server.exe",
+      "clients": ["redis-cli.exe"],
+      "default_port": 6379,
+      "versions": [
+        { "version": "7.4.2", "url": "https://github.com/redis-windows/redis-windows/releases/download/7.4.2/Redis-7.4.2-Windows-x64-msys2.zip" },
+        { "version": "5.0.14", "url": "https://github.com/tporadowski/redis/releases/download/v5.0.14.1/Redis-x64-5.0.14.1.zip" }
+      ]
+    },
+    {
+      "id": "meilisearch",
+      "name": "Meilisearch",
+      "category": "search",
+      "binary": "meilisearch.exe",
+      "clients": [],
+      "default_port": 7700,
+      "versions": [
+        { "version": "1.12.3", "url": "https://github.com/meilisearch/meilisearch/releases/download/v1.12.3/meilisearch-windows-amd64.exe" },
+        { "version": "1.11.3", "url": "https://github.com/meilisearch/meilisearch/releases/download/v1.11.3/meilisearch-windows-amd64.exe" }
+      ]
+    }
+  ]
+}
