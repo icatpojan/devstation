@@ -2,7 +2,8 @@ use std::path::PathBuf;
 
 use anyhow::Result;
 
-/// Directory layout of the HerdForMe home (default `~/.herdforme`).
+/// Directory layout of the DevStation home (default `~/.devstation`, with
+/// automatic fallback to `~/.herdforme` if it already exists).
 #[derive(Clone, Debug)]
 pub struct Paths {
     pub root: PathBuf,
@@ -16,12 +17,18 @@ impl Default for Paths {
 
 impl Paths {
     pub fn new() -> Self {
-        let root = std::env::var_os("HERDFORME_HOME")
+        let root = std::env::var_os("DEVSTATION_HOME")
+            .or_else(|| std::env::var_os("HERDFORME_HOME"))
             .map(PathBuf::from)
             .unwrap_or_else(|| {
-                dirs::home_dir()
-                    .unwrap_or_else(|| PathBuf::from("."))
-                    .join(".herdforme")
+                let home = dirs::home_dir().unwrap_or_else(|| PathBuf::from("."));
+                let dev = home.join(".devstation");
+                let legacy = home.join(".herdforme");
+                if !dev.exists() && legacy.exists() {
+                    legacy
+                } else {
+                    dev
+                }
             });
         Self { root }
     }

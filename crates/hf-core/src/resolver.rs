@@ -46,7 +46,7 @@ pub fn php_dir(paths: &Paths, cfg: &Config, cwd: &Path) -> Result<(String, PathB
     let spec = find_version_file(cwd, &[".php-version"])
         .or_else(|| site_for(paths, cfg, cwd).and_then(|s| s.php))
         .or_else(|| php::default_minor(paths, cfg))
-        .ok_or_else(|| anyhow!("no PHP version installed — install one in HerdForMe"))?;
+        .ok_or_else(|| anyhow!("no PHP version installed — install one in DevStation"))?;
     php::resolve(paths, &spec).ok_or_else(|| anyhow!("PHP {spec} is requested but not installed"))
 }
 
@@ -55,7 +55,7 @@ pub fn node_dir(paths: &Paths, cfg: &Config, cwd: &Path) -> Result<(String, Path
         .filter(|s| !s.starts_with("lts") && s != "node")
         .or_else(|| site_for(paths, cfg, cwd).and_then(|s| s.node))
         .or_else(|| node::default_version(paths, cfg))
-        .ok_or_else(|| anyhow!("no Node.js version installed — install one in HerdForMe"))?;
+        .ok_or_else(|| anyhow!("no Node.js version installed — install one in DevStation"))?;
     node::resolve(paths, &spec).ok_or_else(|| anyhow!("Node {spec} is requested but not installed"))
 }
 
@@ -70,7 +70,7 @@ pub fn resolve(paths: &Paths, cfg: &Config, tool: &str, cwd: &Path) -> Result<Re
             let (_, dir) = php_dir(paths, cfg, cwd)?;
             let phar = paths.composer_phar();
             if !phar.exists() {
-                bail!("Composer is not installed — install it from HerdForMe › Tools");
+                bail!("Composer is not installed — install it from DevStation › Tools");
             }
             Ok(Resolved {
                 program: dir.join(exe("php")),

@@ -5,8 +5,8 @@ use anyhow::{bail, Result};
 use crate::paths::Paths;
 use crate::platform;
 
-const BEGIN: &str = "# >>> HerdForMe (managed, do not edit)";
-const END: &str = "# <<< HerdForMe";
+const BEGIN: &str = "# >>> DevStation (managed, do not edit)";
+const END: &str = "# <<< DevStation";
 
 pub fn render(current: &str, domains: &[String]) -> String {
     let mut out: Vec<&str> = vec![];

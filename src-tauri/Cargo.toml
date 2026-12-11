@@ -1,13 +1,17 @@
 [package]
-name = "herdforme"
-description = "HerdForMe local development environment manager"
+name = "devstation"
+description = "DevStation local development environment manager"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [lib]
-name = "herdforme_lib"
+name = "devstation_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

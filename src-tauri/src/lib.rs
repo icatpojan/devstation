@@ -667,8 +667,8 @@ async fn mail_send_test(state: State<'_, AppState>) -> CmdResult<()> {
 
     r.read_line(&mut buf).await.map_err(err_str)?;
     for cmd in [
-        "HELO herdforme.local\r\n",
-        "MAIL FROM:<test@herdforme.test>\r\n",
+        "HELO devstation.local\r\n",
+        "MAIL FROM:<test@devstation.test>\r\n",
         "RCPT TO:<developer@example.test>\r\n",
         "DATA\r\n",
     ] {
@@ -682,9 +682,9 @@ async fn mail_send_test(state: State<'_, AppState>) -> CmdResult<()> {
         .map(|d| d.as_secs())
         .unwrap_or(0);
     let body = format!(
-        "From: HerdForMe <test@herdforme.test>\r\n\
+        "From: DevStation <test@devstation.test>\r\n\
          To: Developer <developer@example.test>\r\n\
-         Subject: HerdForMe Test Email (#{now})\r\n\
+         Subject: DevStation Test Email (#{now})\r\n\
          MIME-Version: 1.0\r\n\
          Content-Type: multipart/alternative; boundary=\"hf-boundary\"\r\n\r\n\
          --hf-boundary\r\n\
@@ -693,7 +693,7 @@ async fn mail_send_test(state: State<'_, AppState>) -> CmdResult<()> {
          --hf-boundary\r\n\
          Content-Type: text/html; charset=utf-8\r\n\r\n\
          <div style=\"font-family:sans-serif;padding:24px;color:#1e293b\">\
-         <h2 style=\"color:#f97316;margin-top:0\">HerdForMe Mail Catcher Works!</h2>\
+         <h2 style=\"color:#f97316;margin-top:0\">DevStation Mail Catcher Works!</h2>\
          <p>This test message was sent through the local SMTP server at <code>127.0.0.1:{port}</code>.</p>\
          </div>\r\n\
          --hf-boundary--\r\n.\r\n"
@@ -761,7 +761,7 @@ pub fn run() {
     let rt = tokio::runtime::Runtime::new().expect("failed to initialize tokio runtime");
     let _rt_guard = rt.enter();
 
-    let core = Core::new().expect("failed to initialize HerdForMe core");
+    let core = Core::new().expect("failed to initialize DevStation core");
     let startup_core = core.clone();
     let shutdown_core = core.clone();
 
@@ -879,7 +879,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while building HerdForMe");
+        .expect("error while building DevStation");
 
     app.run(move |_app_handle, event| {
         if let tauri::RunEvent::Exit = event {

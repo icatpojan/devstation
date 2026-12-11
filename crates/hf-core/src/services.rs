@@ -264,7 +264,7 @@ impl Core {
                 write_if_missing(
                     &data.join("my.ini"),
                     &format!(
-                        "# {name} configuration managed by HerdForMe.\r\n# port, basedir and datadir are passed on the command line.\r\n\
+                        "# {name} configuration managed by DevStation.\r\n# port, basedir and datadir are passed on the command line.\r\n\
                          [mysqld]\r\nbind-address=127.0.0.1\r\ncharacter-set-server=utf8mb4\r\ncollation-server=utf8mb4_unicode_ci\r\n\
                          max_allowed_packet=256M\r\ninnodb_buffer_pool_size=256M\r\n\r\n[client]\r\ndefault-character-set=utf8mb4\r\n",
                         name = svc.name
@@ -295,18 +295,18 @@ impl Core {
             }
             "redis" => write_if_missing(
                 &data.join("redis.conf"),
-                "# Redis configuration managed by HerdForMe (port is passed on the command line).\nbind 127.0.0.1\ndir ./\nsave 900 1\nsave 300 10\nappendonly no\n",
+                "# Redis configuration managed by DevStation (port is passed on the command line).\nbind 127.0.0.1\ndir ./\nsave 900 1\nsave 300 10\nappendonly no\n",
             )?,
             "mongodb" => {
                 std::fs::create_dir_all(data.join("db"))?;
                 write_if_missing(
                     &data.join("mongod.cfg"),
-                    "# MongoDB configuration (YAML). dbPath, port and bindIp are managed by HerdForMe.\nsystemLog:\n  verbosity: 0\n",
+                    "# MongoDB configuration (YAML). dbPath, port and bindIp are managed by DevStation.\nsystemLog:\n  verbosity: 0\n",
                 )?;
             }
             "meilisearch" => write_if_missing(
                 &data.join("config.toml"),
-                "# Meilisearch configuration. db_path and http_addr are managed by HerdForMe.\n# master_key = \"change-me\"\n",
+                "# Meilisearch configuration. db_path and http_addr are managed by DevStation.\n# master_key = \"change-me\"\n",
             )?,
             _ => {}
         }

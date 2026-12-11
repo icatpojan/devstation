@@ -13,7 +13,7 @@ use time::{Duration, OffsetDateTime};
 use crate::paths::Paths;
 use crate::platform;
 
-pub const CA_NAME: &str = "HerdForMe Local CA";
+pub const CA_NAME: &str = "DevStation Local CA";
 
 #[derive(Serialize, Clone, Debug)]
 pub struct CaStatus {
@@ -38,7 +38,7 @@ fn load_or_create_ca(paths: &Paths) -> Result<(Certificate, KeyPair)> {
     let mut params = CertificateParams::default();
     let mut dn = DistinguishedName::new();
     dn.push(DnType::CommonName, CA_NAME);
-    dn.push(DnType::OrganizationName, "HerdForMe");
+    dn.push(DnType::OrganizationName, "DevStation");
     params.distinguished_name = dn;
     params.is_ca = IsCa::Ca(BasicConstraints::Unconstrained);
     params.key_usages = vec![KeyUsagePurpose::KeyCertSign, KeyUsagePurpose::CrlSign, KeyUsagePurpose::DigitalSignature];
@@ -120,7 +120,7 @@ pub fn ensure_site_cert(paths: &Paths, domain: &str) -> Result<(PathBuf, PathBuf
     let mut params = CertificateParams::new(vec![domain.to_string(), format!("*.{domain}")])?;
     let mut dn = DistinguishedName::new();
     dn.push(DnType::CommonName, domain);
-    dn.push(DnType::OrganizationName, "HerdForMe");
+    dn.push(DnType::OrganizationName, "DevStation");
     params.distinguished_name = dn;
     params.not_before = OffsetDateTime::now_utc() - Duration::days(1);
     params.not_after = OffsetDateTime::now_utc() + Duration::days(820);

@@ -260,7 +260,7 @@ export function SitesTab({ data, onRefresh, notify }: Props) {
                       </button>
                       <button
                         className="btn btn-icon"
-                        title="Open in Terminal (with HerdForMe PATH)"
+                        title="Open in Terminal (with DevStation PATH)"
                         onClick={() => api.openTerminal(site.path)}
                       >
                         <Terminal size={13} />

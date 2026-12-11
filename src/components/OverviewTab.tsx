@@ -62,7 +62,7 @@ export function OverviewTab({ data, onNavigate, onRefresh, notify }: Props) {
       action: async () => {
         try {
           await api.toolsAddToPath();
-          notify("Added ~/.herdforme/bin to User PATH", "ok");
+          notify("Added DevStation bin folder to User PATH", "ok");
           onRefresh();
         } catch (e) {
           notify(String(e), "error");
@@ -76,7 +76,7 @@ export function OverviewTab({ data, onNavigate, onRefresh, notify }: Props) {
       action: async () => {
         try {
           await api.caTrust();
-          notify("HerdForMe Local CA trusted", "ok");
+          notify("DevStation Local CA trusted", "ok");
           onRefresh();
         } catch (e) {
           notify(String(e), "error");

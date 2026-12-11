@@ -104,7 +104,7 @@ pub fn open_terminal(dir: &str, cmdline: Option<&str>, path_prefix: &str) -> std
             None => format!("/K \"cd /d \"{dir}\"\""),
         };
         Command::new("cmd.exe")
-            .raw_arg(format!("/C start \"HerdForMe\" cmd.exe {inner}"))
+            .raw_arg(format!("/C start \"DevStation\" cmd.exe {inner}"))
             .env("PATH", path)
             .current_dir(dir)
             .spawn()

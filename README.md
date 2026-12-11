@@ -64,11 +64,11 @@ Perintah ini akan menjalankan dev server Vite dan membuka jendela aplikasi deskt
 ### 3. Build Versi Standalone (`.exe`)
 ```powershell
 npm run build
-cargo build --release -p hf-cli -p herdforme
+cargo build --release -p hf-cli -p devstation
 ```
 Binary hasil build berada di:
-- `target\release\herdforme.exe` (aplikasi desktop DevStation)
-- `target\release\hf.exe` (CLI shim, otomatis disalin ke `%USERPROFILE%\.herdforme\bin\`)
+- `target\release\devstation.exe` (aplikasi desktop DevStation)
+- `target\release\hf.exe` (CLI shim, otomatis disalin ke `%USERPROFILE%\.devstation\bin\`)
 
 ---
 
@@ -123,7 +123,7 @@ hf which php             # Cek binary PHP yang aktif di direktori ini
 - `src-tauri` — Backend Tauri 2 & ikon system tray.
 - `src/` — Dashboard frontend React + TypeScript.
 - `test/` — Script pengujian SMTP (`test-smtp.ps1`, `test-smtp.php`).
-- **Direktori Data Lokal**: `%USERPROFILE%\.herdforme` (dapat diubah via environment variable `HERDFORME_HOME`).
+- **Direktori Data Lokal**: `%USERPROFILE%\.devstation` (dapat diubah via environment variable `DEVSTATION_HOME`).
 
 ---
 

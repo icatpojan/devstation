@@ -1,4 +1,4 @@
-//! HerdForMe core library.
+//! DevStation core library.
 //!
 //! Everything that does real work lives here so it can be shared by the
 //! desktop app (`src-tauri`) and the command line shim (`hf`).
@@ -46,7 +46,7 @@ impl Core {
         let paths = Paths::new();
         paths.ensure()?;
         let http = reqwest::Client::builder()
-            .user_agent(concat!("HerdForMe/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("DevStation/", env!("CARGO_PKG_VERSION")))
             .build()?;
         let mail = Arc::new(mail::MailStore::open(paths.mail_dir())?);
         Ok(Arc::new(Self {

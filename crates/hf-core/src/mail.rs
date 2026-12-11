@@ -240,7 +240,7 @@ pub async fn run_smtp(store: Arc<MailStore>, port: u16) -> Result<()> {
 async fn session(store: Arc<MailStore>, sock: tokio::net::TcpStream) -> Result<()> {
     let (r, mut w) = sock.into_split();
     let mut r = BufReader::new(r);
-    w.write_all(b"220 herdforme ESMTP mail catcher\r\n").await?;
+    w.write_all(b"220 devstation ESMTP mail catcher\r\n").await?;
     let mut rcpt: Vec<String> = vec![];
     let mut line = Vec::new();
     loop {
@@ -251,9 +251,9 @@ async fn session(store: Arc<MailStore>, sock: tokio::net::TcpStream) -> Result<(
         let cmdline = String::from_utf8_lossy(&line).trim_end().to_string();
         let upper = cmdline.to_ascii_uppercase();
         let reply: &[u8] = if upper.starts_with("EHLO") {
-            b"250-herdforme\r\n250-SIZE 104857600\r\n250-8BITMIME\r\n250-AUTH PLAIN LOGIN\r\n250 SMTPUTF8\r\n"
+            b"250-devstation\r\n250-SIZE 104857600\r\n250-8BITMIME\r\n250-AUTH PLAIN LOGIN\r\n250 SMTPUTF8\r\n"
         } else if upper.starts_with("HELO") {
-            b"250 herdforme\r\n"
+            b"250 devstation\r\n"
         } else if upper.starts_with("AUTH PLAIN") {
             if upper.trim() == "AUTH PLAIN" {
                 w.write_all(b"334 \r\n").await?;
@@ -296,7 +296,7 @@ async fn session(store: Arc<MailStore>, sock: tokio::net::TcpStream) -> Result<(
                 }
             }
             store.store(data, std::mem::take(&mut rcpt))?;
-            b"250 OK: message captured by HerdForMe\r\n"
+            b"250 OK: message captured by DevStation\r\n"
         } else if upper == "RSET" {
             rcpt.clear();
             b"250 OK\r\n"

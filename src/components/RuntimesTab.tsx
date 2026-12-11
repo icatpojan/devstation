@@ -85,7 +85,7 @@ export function RuntimesTab({ data, onRefresh, notify }: Props) {
                 onClick={async () => {
                   try {
                     await api.caTrust();
-                    notify("Trusted HerdForMe Local CA", "ok");
+                    notify("Trusted DevStation Local CA", "ok");
                     onRefresh();
                   } catch (e) {
                     notify(String(e), "error");

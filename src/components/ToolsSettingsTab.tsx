@@ -167,7 +167,7 @@ export function ToolsSettingsTab({ data, onRefresh, notify }: Props) {
           </label>
           <label className="row" style={{ cursor: "pointer" }}>
             <input type="checkbox" checked={autostartWeb} onChange={(e) => setAutostartWeb(e.target.checked)} />
-            <span>Automatically start Nginx & PHP pools when HerdForMe launches</span>
+            <span>Automatically start Nginx & PHP pools when DevStation launches</span>
           </label>
           <label className="row" style={{ cursor: "pointer" }}>
             <input type="checkbox" checked={mailEnabled} onChange={(e) => setMailEnabled(e.target.checked)} />

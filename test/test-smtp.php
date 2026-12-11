@@ -1,8 +1,8 @@
 <?php
-// Uji SMTP HerdForMe via PHP socket (jalankan: php test/test-smtp.php)
+// Uji SMTP DevStation via PHP socket (jalankan: php test/test-smtp.php)
 $host = '127.0.0.1';
 $port = 2525;
-$from = 'php-app@herdforme.test';
+$from = 'php-app@devstation.test';
 $to   = 'developer@example.test';
 $subject = 'PHP SMTP Test - ' . date('H:i:s');
 
@@ -38,4 +38,4 @@ $msg = implode("\r\n", [
 echo $send($msg);
 echo $send("QUIT");
 fclose($sock);
-echo "Selesai! Cek tab Mail Catcher di HerdForMe.\n";
+echo "Selesai! Cek tab Mail Catcher di DevStation.\n";

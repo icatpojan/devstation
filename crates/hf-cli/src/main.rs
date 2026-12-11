@@ -1,6 +1,6 @@
-//! `hf` — HerdForMe command line.
+//! `hf` — DevStation command line.
 //!
-//! The shims in `~/.herdforme/bin` (`php.cmd`, `node.cmd`, …) call
+//! The shims in `~/.devstation/bin` (`php.cmd`, `node.cmd`, …) call
 //! `hf exec <tool>`, which resolves the right runtime version for the
 //! current directory and forwards all arguments and the exit code.
 
@@ -10,7 +10,7 @@ use std::process::Command;
 use anyhow::{anyhow, bail, Result};
 use hf_core::{node, php, resolver, sites, Config, Paths};
 
-const HELP: &str = "HerdForMe CLI
+const HELP: &str = "DevStation CLI
 
 USAGE:
   hf exec <tool> [args…]     Run php/composer/node/npm/npx/mysql/psql/… with the project's version
@@ -27,7 +27,7 @@ USAGE:
   hf php | hf node           List installed versions
   hf version                 Print version
 
-Changes to sites are applied by the HerdForMe app (Web Server › Reload).";
+Changes to sites are applied by the DevStation app (Web Server › Reload).";
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -54,7 +54,7 @@ fn current_site(paths: &Paths, cfg: &Config, name: Option<&String>) -> Result<St
         .filter(|s| hf_core::util::path_eq_prefix(&here, Path::new(&s.path)))
         .max_by_key(|s| s.path.len())
         .map(|s| s.name)
-        .ok_or_else(|| anyhow!("the current folder is not a HerdForMe site (use `hf link` or `hf park`)"))
+        .ok_or_else(|| anyhow!("the current folder is not a DevStation site (use `hf link` or `hf park`)"))
 }
 
 fn run(args: &[String]) -> Result<i32> {

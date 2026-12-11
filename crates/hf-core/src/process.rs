@@ -87,7 +87,7 @@ fn spawn_child(spec: &ProcSpec) -> Result<Child> {
 fn log_line(spec: &ProcSpec, line: &str) {
     use std::io::Write;
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&spec.log_file) {
-        let _ = writeln!(f, "[herdforme {}] {line}", Utc::now().format("%Y-%m-%d %H:%M:%S"));
+        let _ = writeln!(f, "[devstation {}] {line}", Utc::now().format("%Y-%m-%d %H:%M:%S"));
     }
 }
 
